@@ -6,7 +6,13 @@ A global, AI-powered learning, placement and job platform. Twelve specialist age
 
 > **v2 is on the `v2` branch.** `main` still holds the PromptWars version (below), which finished in the top 10 of 572 with an AI evaluation score of 95.99/100.
 
-## What v2 adds
+<p align="center"><picture><source media="(max-width: 600px)" srcset=".github/readme/short-phone.webp"><img src=".github/readme/short.webp" width="100%" alt="Learning platforms give everyone the same courses, whatever skills or goal they have. AI agents plan the path, set the quizzes and mentor you. A weekly roadmap that adds revision after a failed quiz. If the AI is down, a rule engine keeps it working."></picture></p>
+
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-1-phone.webp"><img src=".github/readme/title-1.webp" width="100%" alt="A look inside"></picture></h3>
+
+<p align="center"><img src=".github/readme/look.webp" width="100%" alt="SkillPath AI home page"></p>
+
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-2-phone.webp"><img src=".github/readme/title-2.webp" width="100%" alt="What v2 adds"></picture></h3>
 
 | Area | What it does |
 |---|---|
@@ -22,23 +28,9 @@ A global, AI-powered learning, placement and job platform. Twelve specialist age
 | Courses and labs | Learn → Try it in a lab → Practise → Quiz for every skill, with free official courses and hands-on tools (VisuAlgo, Python Tutor, Packet Tracer, Wireshark, OverTheWire, TensorFlow Playground, Wokwi…) |
 | Jobs | Job Scout: live openings from Arbeitnow and Remotive (no keys) plus ready searches on LinkedIn, Indeed, Naukri, foundit and Internshala |
 
-<details>
-<summary><b>Set up v2</b></summary>
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-3-phone.webp"><img src=".github/readme/title-3.webp" width="100%" alt="PromptWars version (v1)"></picture></h3>
 
-1. Create a Supabase project and run the files in `supabase/migrations` in order.
-2. Copy `.env.example` to `.env.local` and fill in `GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` (server only).
-3. `npm install`, then `npm run dev`.
-4. Grow the question bank: `npm run bank:grow` locally, or add `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` as GitHub Actions secrets to run `.github/workflows/grow-question-bank.yml` every hour.
-
-Tests: `npm test` (59 unit and pipeline tests). Every page and API was also checked end-to-end with Playwright.
-
-</details>
-
-## PromptWars version (v1)
-
-
-
-## Chosen vertical and problem statement (PromptWars × RTC)
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-4-phone.webp"><img src=".github/readme/title-4.webp" width="100%" alt="Chosen vertical and problem statement (PromptWars × RTC)"></picture></h3>
 
 Organizations and universities find it difficult to identify what skills their employees or students lack and what they need to learn to achieve their career goals. Traditional learning platforms provide the same courses to everyone without considering their existing skills, learning progress or career interests.
 
@@ -66,7 +58,7 @@ A student wants to become a **Full Stack Developer**. Current skills: Python, SQ
 ### Expected deliverable
 A working AI-powered application demonstrating personalised learning recommendations, AI agent collaboration and adaptive progress tracking. Live: https://skillpath-ai-green.vercel.app/
 
-## Approach and how it works
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-5-phone.webp"><img src=".github/readme/title-5.webp" width="100%" alt="Approach and how it works"></picture></h3>
 
 Five specialised AI agents work as a pipeline. Each one receives the previous agent's output, and the hand-offs are shown live in the **Agent activity** panel.
 
@@ -83,28 +75,28 @@ Five specialised AI agents work as a pipeline. Each one receives the previous ag
 - **Weak assessment** (below 60%): the Assessment Agent flags the skill, the Learning Planner inserts a revision step before it, and the Mentor explains the change.
 - **Career goal change**: the whole pipeline runs again for the new role. Skills already completed still count.
 
-## Google services
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-6-phone.webp"><img src=".github/readme/title-6.webp" width="100%" alt="Google services"></picture></h3>
 
 - **Gemini API** (`@google/genai`) powers all five agents with JSON output. Calls are made only on the server.
 
-## Design decisions
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-7-phone.webp"><img src=".github/readme/title-7.webp" width="100%" alt="Design decisions"></picture></h3>
 
 - **Reliable by design.** Each agent has a deterministic rule engine. If Gemini is unavailable or returns invalid JSON, the agent falls back and the log labels the answer "rule engine" instead of "Gemini".
 - **No invented links.** Resource URLs come from a curated catalog in `src/lib/catalog.ts`. The model chooses order, goals and exercises, never URLs.
 - **Reproducible scores.** The match percentage and quiz grades are computed in code (`src/lib/scoring.ts`), not by the model.
 
-## Security
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-8-phone.webp"><img src=".github/readme/title-8.webp" width="100%" alt="Security"></picture></h3>
 
 - The API key lives in an environment variable and is never sent to the browser (`server-only`).
 - Every request is validated with Zod, size-limited and rate-limited (`src/lib/request.ts`).
 - Learner text is sanitised and passed to the model as delimited data, with instructions to ignore any commands inside it.
 - Model output is schema-validated before use. Security headers are set in `next.config.ts`.
 
-## Accessibility
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-9-phone.webp"><img src=".github/readme/title-9.webp" width="100%" alt="Accessibility"></picture></h3>
 
 Semantic landmarks and headings, a skip link, labelled form controls, keyboard-operable quizzes built from fieldsets and radio inputs, a live region for agent activity, visible focus rings, status shown in text as well as colour, and reduced-motion support.
 
-## Assumptions
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-10-phone.webp"><img src=".github/readme/title-10.webp" width="100%" alt="Assumptions"></picture></h3>
 
 - Learners self-report their skills and levels; quiz results then validate their real level and adjust the plan.
 - Role requirements come from a curated catalog of 13 entry-level career roles; roles outside the catalog use general software fundamentals, or Gemini when it is available.
@@ -115,9 +107,27 @@ Semantic landmarks and headings, a skip link, labelled form controls, keyboard-o
 - If Gemini is unavailable or slow, each agent falls back to its rule engine, so the app always works and the activity log shows which engine answered.
 - The app is a prototype; skill verification is based on short quizzes, not formal certification.
 
-## Tech stack
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-11-phone.webp"><img src=".github/readme/title-11.webp" width="100%" alt="Tech stack"></picture></h3>
 
 Next.js (App Router), React, TypeScript, Tailwind CSS, Gemini API, Zod, Vitest. Deployed on Vercel.
+
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-12-phone.webp"><img src=".github/readme/title-12.webp" width="100%" alt="Live demo"></picture></h3>
+
+https://skillpath-ai-green.vercel.app/
+
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-13-phone.webp"><img src=".github/readme/title-13.webp" width="100%" alt="For developers"></picture></h3>
+
+<details>
+<summary><b>Set up v2</b></summary>
+
+1. Create a Supabase project and run the files in `supabase/migrations` in order.
+2. Copy `.env.example` to `.env.local` and fill in `GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` (server only).
+3. `npm install`, then `npm run dev`.
+4. Grow the question bank: `npm run bank:grow` locally, or add `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` as GitHub Actions secrets to run `.github/workflows/grow-question-bank.yml` every hour.
+
+Tests: `npm test` (59 unit and pipeline tests). Every page and API was also checked end-to-end with Playwright.
+
+</details>
 
 <details>
 <summary><b>Run locally</b></summary>
@@ -155,10 +165,6 @@ tests              unit and pipeline tests
 ```
 
 </details>
-
-## Live demo
-
-https://skillpath-ai-green.vercel.app/
 
 ---
 
