@@ -1,4 +1,6 @@
-# SkillPath AI
+<p align="center"><img src=".github/readme/banner.webp" width="100%" alt="SkillPath AI: From where you are to the job you want"></p>
+
+<p align="center"><a href="https://skillpath-ai-green.vercel.app"><img src=".github/readme/live.webp" width="290" alt="Open the live site"></a></p>
 
 A global, AI-powered learning, placement and job platform. Twelve specialist agents read a learner's skills, match them to roles worldwide, build a paced roadmap, test them from a verified question bank, prepare them for their dream company's hiring rounds and find open jobs.
 
@@ -20,7 +22,8 @@ A global, AI-powered learning, placement and job platform. Twelve specialist age
 | Courses and labs | Learn → Try it in a lab → Practise → Quiz for every skill, with free official courses and hands-on tools (VisuAlgo, Python Tutor, Packet Tracer, Wireshark, OverTheWire, TensorFlow Playground, Wokwi…) |
 | Jobs | Job Scout: live openings from Arbeitnow and Remotive (no keys) plus ready searches on LinkedIn, Indeed, Naukri, foundit and Internshala |
 
-## Set up v2
+<details>
+<summary><b>Set up v2</b></summary>
 
 1. Create a Supabase project and run the files in `supabase/migrations` in order.
 2. Copy `.env.example` to `.env.local` and fill in `GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` (server only).
@@ -29,9 +32,11 @@ A global, AI-powered learning, placement and job platform. Twelve specialist age
 
 Tests: `npm test` (59 unit and pipeline tests). Every page and API was also checked end-to-end with Playwright.
 
----
+</details>
 
-# PromptWars version (v1)
+## PromptWars version (v1)
+
+
 
 ## Chosen vertical and problem statement (PromptWars × RTC)
 
@@ -114,7 +119,8 @@ Semantic landmarks and headings, a skip link, labelled form controls, keyboard-o
 
 Next.js (App Router), React, TypeScript, Tailwind CSS, Gemini API, Zod, Vitest. Deployed on Vercel.
 
-## Run locally
+<details>
+<summary><b>Run locally</b></summary>
 
 ```bash
 npm install
@@ -124,7 +130,10 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Tests
+</details>
+
+<details>
+<summary><b>Tests</b></summary>
 
 ```bash
 npm test
@@ -132,7 +141,10 @@ npm test
 
 37 tests cover scoring, the skill catalog, each agent's rule engine, the full agent pipelines (analysis, goal change, weak assessment), request validation and rate limiting.
 
-## Project structure
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/app            page, layout and API routes (analyze, quiz, adapt)
@@ -142,6 +154,17 @@ src/lib            catalog, scoring, validation, Gemini client, streaming, rate 
 tests              unit and pipeline tests
 ```
 
+</details>
+
 ## Live demo
 
 https://skillpath-ai-green.vercel.app/
+
+---
+
+<p align="center">
+  <a href="https://github.com/Amulpappu"><img src=".github/readme/more.webp" width="290" alt="More projects by Lohith"></a>
+  <a href="https://lohith-portfolio-ten.vercel.app"><img src=".github/readme/portfolio.webp" width="290" alt="See my portfolio"></a>
+</p>
+
+<p align="center">Built by <b>Lohith K</b>, B.E. CSE (Cyber Security) student at Rathinam Technical Campus. <a href="https://www.linkedin.com/in/lohith-k-b1331a3a8">LinkedIn</a></p>
